@@ -1,0 +1,76 @@
+{
+  "meta": "Leadership · Advisory Board · Units",
+  "groups": [
+    {
+      "name": "Leadership",
+      "members": [
+        {
+          "name": "Athena Virgin Soily",
+          "role": "Founder & Executive Director",
+          "photo": "assets/img/team/thumbs/soily.jpg",
+          "photoPosition": "50% 25%",
+          "badge": "",
+          "badgeLabel": ""
+        },
+        {
+          "name": "Nasrin Akter Rani",
+          "role": "Deputy Executive Director",
+          "photo": "assets/img/team/thumbs/rani.jpg",
+          "photoPosition": "50% 15%",
+          "badge": "",
+          "badgeLabel": ""
+        }
+      ]
+    },
+    {
+      "name": "Advisory Board",
+      "members": [
+        {
+          "name": "Sadia Afroz Binte Siraj",
+          "role": "Assistant Professor, Department of Law, Southeast University",
+          "photo": "assets/img/team/thumbs/sadia.jpg",
+          "photoPosition": "50% 20%",
+          "badge": "",
+          "badgeLabel": ""
+        },
+        {
+          "name": "MD Aminul Islam",
+          "role": "Criminologist & Trial Lawyer, Judge Court, Dhaka",
+          "photo": "assets/img/team/thumbs/aminul.jpg",
+          "photoPosition": "50% 20%",
+          "badge": "",
+          "badgeLabel": ""
+        }
+      ]
+    },
+    {
+      "name": "Research & Units",
+      "members": [
+        {
+          "name": "Hossain Sayer Sabit",
+          "role": "Legal Researcher",
+          "photo": "assets/img/team/thumbs/sabit.jpg",
+          "photoPosition": "50% 20%",
+          "badge": "",
+          "badgeLabel": ""
+        },
+        {
+          "name": "Sumaya Yesmin · Sneha Chakma · Kuspean Dewan",
+          "role": "Digital Safety & Multidisciplinary Unit",
+          "photo": "",
+          "photoPosition": "50% 20%",
+          "badge": "DSU",
+          "badgeLabel": "Digital Safety Unit"
+        },
+        {
+          "name": "Aong Ching Marma",
+          "role": "Community Outreach Unit",
+          "photo": "",
+          "photoPosition": "50% 20%",
+          "badge": "COU",
+          "badgeLabel": "Community Outreach Unit"
+        }
+      ]
+    }
+  ]
+}

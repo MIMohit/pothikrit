@@ -1,0 +1,90 @@
+{
+  "posts": [
+    {
+      "slug": "kalenji-khasia-punji",
+      "title": "Every great journey begins with *a small step*",
+      "subtitle": "Our first initiative at Kalenji Khasia Punji.",
+      "date": "",
+      "location": "Kalenji Khasia Punji, Kamalganj, Moulvibazar",
+      "audience": "Children of the community",
+      "focus": "Digital rights, cyber safety and legal awareness",
+      "summary": "Our first awareness programme: a session on digital rights, cyber safety and legal awareness with the children of Kalenji Khasia Punji, Kamalganj, Moulvibazar.",
+      "cover": {
+        "src": "assets/img/initiatives/kalenji/kalenji-06.webp",
+        "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-06.webp",
+        "alt": "Children at Kalenji Khasia Punji smile and make peace signs while holding up Pothikrit information leaflets.",
+        "caption": "Children with the Pothikrit leaflet at the end of the session.",
+        "width": 1600,
+        "height": 1200
+      },
+      "body": "Every great journey begins with a small step. For Pothikrit, that first step began at Kalenji Khasia Punji, Kamalganj, Moulvibazar.\n\n## Why we began here\n\nOur decision to begin here was inspired by the experience of one of our college classmates, who faced cyberbullying because of her indigenous identity. Being relatively unfamiliar with navigating digital platforms and dealing with online harassment, she struggled to understand how to respond or where to seek help. Her experience made us realise how important digital awareness and knowledge of legal rights are, particularly for those who have limited access to such information.\n\n![Children sit on wooden benches in a blue-walled room with a woven bamboo ceiling, listening to a Pothikrit volunteer speaking at the front.](assets/img/initiatives/kalenji/kalenji-01.webp \"The session in the community hall at Kalenji Khasia Punji.\")\n\n## Access to the digital world needs the knowledge to navigate it\n\nThrough our own observations and travels, we also recognised that awareness of legal rights, available protections, and support mechanisms is not always easily accessible in many communities. As digitalisation increasingly connects people through social media, financial transactions, communication, and education, it also exposes them to risks such as cyberbullying, online harassment, and digital fraud. Access to the digital world must therefore come with the knowledge to navigate it safely.\n\n## Children as messengers of awareness\n\nThis inspired us to organise our first awareness programme with the children of Kalenji Khasia Punji. We believe children are not only the future generation but can also become messengers of awareness within their families and communities.\n\n![A Pothikrit volunteer holding a leaflet talks to a group of girls seated on benches, with a woman from the community standing beside her.](assets/img/initiatives/kalenji/kalenji-04.webp \"Talking through the leaflet with the group.\")\n\nDuring our interaction, we listened to their dreams — some hoped to study science, others wanted to become doctors, join the army, or pursue higher education abroad. Their ambitions reminded us that as they move towards their dreams, understanding their digital rights and knowing how to protect themselves will become increasingly important.\n\n> Their rights matter, their safety matters, and help is available when they need it.\n\n## A first step\n\nAlthough we faced some communication barriers and could not express everything we had hoped to, we were happy to take this first step. Our purpose was not simply to share information, but to start a conversation and let these children know that their rights matter, their safety matters, and help is available when they need it.\n\nAt Pothikrit, we hope to continue making digital rights, cyber safety, and legal awareness more accessible to communities. We are willing to offer guidance and assistance within our available resources to those who need support.",
+      "gallery": [
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-01.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-01.webp",
+          "alt": "Children seated on benches in the community hall, facing a Pothikrit volunteer at the front.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-02.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-02.webp",
+          "alt": "Seen from behind, a Pothikrit volunteer gestures to children holding leaflets on benches either side of the hall.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-03.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-03.webp",
+          "alt": "Children in school uniforms and everyday clothes listen to a Pothikrit volunteer, with the hall's open door behind them.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-04.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-04.webp",
+          "alt": "A Pothikrit volunteer holding a leaflet speaks to seated girls, beside a woman from the community.",
+          "caption": "",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-05.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-05.webp",
+          "alt": "Children hold up Pothikrit leaflets and make peace signs, with a Pothikrit volunteer at the back.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-06.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-06.webp",
+          "alt": "Smiling children show their Pothikrit leaflets to the camera.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-07.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-07.webp",
+          "alt": "A Pothikrit volunteer takes a selfie with a group of children and a fellow volunteer.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "assets/img/initiatives/kalenji/kalenji-08.webp",
+          "thumb": "assets/img/initiatives/kalenji/thumbs/kalenji-08.webp",
+          "alt": "A Pothikrit volunteer takes a selfie with the whole group of children, a fellow volunteer and a woman from the community.",
+          "caption": "",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "published": true
+    }
+  ]
+}

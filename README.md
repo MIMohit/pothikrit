@@ -2,7 +2,7 @@
 
 Static website for **Pothikrit — Organisation for Digital Rights, Cyber Safety & Legal Awareness (ODRCSLA)**, an independent, non-governmental organisation in Bangladesh (est. 30 October 2026).
 
-Plain HTML + one CSS file + one small vanilla JS file. No framework, no build step, no external JavaScript — the only external resource is Google Fonts (Cormorant Garamond, Inter, Noto Serif Bengali). Deploy the folder as-is to any static host (GitHub Pages, Netlify, Cloudflare Pages…).
+Plain HTML + one CSS file + one small vanilla JS file. No framework, no build step, no external JavaScript — the only external resource is Google Fonts (Cormorant Garamond, Inter, Noto Serif Bengali). The public pages are static; the admin panel at `/admin` uses a few small Vercel functions in `api/` (see **Admin panel** below).
 
 ## File structure
 
@@ -12,7 +12,13 @@ contact.html        Contact page (form, email, helplines, disclaimer)
 digital-safety.html Digital Safety guide (For you)
 know-your-rights.html Know Your Rights guide (For you)
 research.html       Research & Publications (coming soon)
-awareness.html      Awareness Programmes (initiative stories + photo gallery)
+awareness.html      Awareness Programmes list (generated from content/awareness.json)
+awareness/*.html    One page per awareness programme (generated)
+admin/              Admin panel (/admin)
+api/                Vercel functions for the admin panel (login, content, uploads)
+content/*.json      Editable content: team, research, awareness
+tools/              render-content.js, dev-server.js, hash-password.js, version-assets.py
+tests/              node --test tests/
 terms.html          Terms & Conditions
 privacy.html        Privacy Policy
 disclaimer.html     Legal Disclaimer
@@ -33,6 +39,44 @@ assets/
 ```
 
 The original source images (`logo.jpg`, `Soily.png`, `Rani.jpeg`, …) in the repository root are kept untouched; the site only uses the optimised copies in `assets/img/`. They can be moved out of the deployed folder if you want a smaller upload.
+
+## Admin panel (`/admin`)
+
+Admins sign in with a username and password and can add, edit, reorder and delete:
+
+- **Team** — groups and members (with photo upload) on the homepage
+- **Research & Publications** — items with a link or an uploaded PDF (the page shows "Coming soon" until one is published)
+- **Awareness Programmes** — each programme gets its own page at `/awareness/<web-address>` with cover photo, story, photo gallery; drafts are supported
+
+### How it works
+
+Content lives in `content/*.json`. When an admin saves, the API validates the content, regenerates the affected HTML (only the parts between `<!-- cms:… -->` markers, plus `awareness/*.html` and `sitemap.xml`) and commits everything in **one commit to `main`** through the GitHub API. Vercel then redeploys as usual, so changes are live about a minute later. Every change is in the Git history and can be reverted like any other commit. Photos are resized in the browser to WebP before upload.
+
+### Setup (one time, in Vercel → Project → Settings → Environment Variables, Production)
+
+| Variable | Value |
+| --- | --- |
+| `ADMIN_USERS` | JSON of username → password hash. Create each entry with `node tools/hash-password.js <username>` and combine them: `{"rani":"scrypt$…","sabit":"scrypt$…"}` |
+| `SESSION_SECRET` | A long random string, e.g. the output of `openssl rand -base64 48` |
+| `GITHUB_TOKEN` | A GitHub **fine-grained personal access token** with access to only the `MIMohit/pothikrit` repository and **Contents: Read and write** permission |
+| `GITHUB_REPO` | Optional, default `MIMohit/pothikrit` |
+| `GITHUB_BRANCH` | Optional, default `main` |
+
+Redeploy after adding them. To remove an admin, delete their entry from `ADMIN_USERS` and redeploy; their session stops working immediately. To sign everyone out, change `SESSION_SECRET`.
+
+Security notes: passwords are stored only as scrypt hashes; sessions are signed, HttpOnly, `SameSite=Strict` cookies that last 8 hours; write requests require a same-origin header; `/admin` is `noindex` with a strict Content-Security-Policy; uploads are limited to WebP/JPEG/PNG/PDF up to 3 MB and checked by content. Failed logins are slowed down per server instance, so use strong passwords (12+ characters).
+
+### Working on it locally
+
+```sh
+node tools/hash-password.js admin          # make a hash
+ADMIN_USERS='{"admin":"<hash>"}' SESSION_SECRET=$(openssl rand -hex 32) node tools/dev-server.js
+# open http://localhost:3000/admin — without GITHUB_TOKEN, saves write to the files in this folder
+node --test tests/                         # tests
+node tools/render-content.js               # regenerate pages after editing content/*.json by hand
+```
+
+If you edit a generated region by hand, the next admin save overwrites it: change `content/*.json` (or the renderer in `api/_lib/render.js`) instead.
 
 ## Preview locally
 
@@ -84,10 +128,11 @@ Note: the original full-size images in the repo root (`logo.jpg`, `Soily.png`, �
 ## TODO
 
 - [ ] Social links in the footer (Website, LinkedIn, Facebook) are `href="#"` placeholders — marked with a `TODO` comment in every page.
-- [ ] Team photos missing for **Sumaya Yesmin, Sneha Chakma, Kuspean Dewan** (Digital Safety & Multidisciplinary Unit) and **Aong Ching Marma** (Community Outreach Unit); they currently show unit badges (DSU / COU).
+- [ ] Team photos missing for **Sumaya Yesmin, Sneha Chakma, Kuspean Dewan** (Digital Safety & Multidisciplinary Unit) and **Aong Ching Marma** (Community Outreach Unit); they currently show unit badges (DSU / COU). Add them in the admin panel.
 - [ ] Legal text (Terms, Privacy Policy, Disclaimer) should be reviewed by a lawyer before launch.
 - [ ] Connect the contact form to an endpoint (see above), if direct submissions are wanted.
-- [ ] Researched content for digital-safety.html and know-your-rights.html (placeholders marked `<!-- CONTENT:… -->`); Research page is "Coming soon".
+- [ ] Researched content for digital-safety.html and know-your-rights.html (placeholders marked `<!-- CONTENT:… -->`).
+- [ ] Set the admin panel environment variables in Vercel (see **Admin panel**).
 
 ## After editing CSS or JS
 

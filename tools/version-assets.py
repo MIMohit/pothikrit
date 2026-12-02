@@ -18,14 +18,14 @@ ASSETS = ["assets/css/styles.css", "assets/js/main.js", "assets/js/consent.js"]
 
 def main():
     hashes = {a: hashlib.md5((ROOT / a).read_bytes()).hexdigest()[:8] for a in ASSETS}
-    for page in ROOT.glob("*.html"):
+    for page in [*ROOT.glob("*.html"), *ROOT.glob("awareness/*.html")]:
         text = original = page.read_text(encoding="utf-8")
         for asset, digest in hashes.items():
             text = re.sub(r'(["/])' + re.escape(asset) + r'(\?v=[0-9a-f]+)?"',
                           r"\1" + asset + "?v=" + digest + '"', text)
         if text != original:
             page.write_text(text, encoding="utf-8")
-            print("updated", page.name)
+            print("updated", page.relative_to(ROOT))
     print(hashes)
 
 
