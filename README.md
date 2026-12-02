@@ -12,7 +12,7 @@ contact.html        Contact page (form, email, helplines, disclaimer)
 digital-safety.html Digital Safety guide (For you)
 know-your-rights.html Know Your Rights guide (For you)
 research.html       Research & Publications (coming soon)
-awareness.html      Awareness Programmes (coming soon)
+awareness.html      Awareness Programmes (initiative stories + photo gallery)
 terms.html          Terms & Conditions
 privacy.html        Privacy Policy
 disclaimer.html     Legal Disclaimer
@@ -29,6 +29,7 @@ assets/
   img/favicon-64.png           Favicon
   img/apple-touch-icon.png     180px touch icon
   img/team/*.jpg               Web-optimised team portraits (max 900px)
+  img/initiatives/<name>/      Initiative photos as WebP (1600px + 800px thumbs) and one JPEG for social previews
 ```
 
 The original source images (`logo.jpg`, `Soily.png`, `Rani.jpeg`, …) in the repository root are kept untouched; the site only uses the optimised copies in `assets/img/`. They can be moved out of the deployed folder if you want a smaller upload.
@@ -86,7 +87,7 @@ Note: the original full-size images in the repo root (`logo.jpg`, `Soily.png`, �
 - [ ] Team photos missing for **Sumaya Yesmin, Sneha Chakma, Kuspean Dewan** (Digital Safety & Multidisciplinary Unit) and **Aong Ching Marma** (Community Outreach Unit); they currently show unit badges (DSU / COU).
 - [ ] Legal text (Terms, Privacy Policy, Disclaimer) should be reviewed by a lawyer before launch.
 - [ ] Connect the contact form to an endpoint (see above), if direct submissions are wanted.
-- [ ] Researched content for digital-safety.html and know-your-rights.html (placeholders marked `<!-- CONTENT:… -->`); Research and Awareness pages are "Coming soon".
+- [ ] Researched content for digital-safety.html and know-your-rights.html (placeholders marked `<!-- CONTENT:… -->`); Research page is "Coming soon".
 
 ## After editing CSS or JS
 

@@ -169,6 +169,45 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---- Photo gallery lightbox ------------------------------------------- */
+  var gallery = document.querySelector("[data-gallery]");
+  var lightbox = document.querySelector(".lightbox");
+  if (gallery && lightbox && typeof lightbox.showModal === "function") {
+    var links = Array.prototype.slice.call(gallery.querySelectorAll("a"));
+    var lbImg = lightbox.querySelector(".lightbox__img");
+    var lbCap = lightbox.querySelector(".lightbox__caption");
+    var lbCount = lightbox.querySelector(".lightbox__count");
+    var current = 0;
+    var show = function (i) {
+      current = (i + links.length) % links.length;
+      var link = links[current];
+      var alt = link.querySelector("img").alt;
+      lbImg.src = link.href;
+      lbImg.alt = alt;
+      lbCap.textContent = alt;
+      lbCount.textContent = (current + 1) + " / " + links.length;
+    };
+    links.forEach(function (link, i) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(i);
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector(".lightbox__close").addEventListener("click", function () { lightbox.close(); });
+    lightbox.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
+    lightbox.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
+    lightbox.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+    });
+    // Click on the dark area (not the photo or a button) closes the viewer.
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox || e.target.classList.contains("lightbox__figure")) lightbox.close();
+    });
+    lightbox.addEventListener("close", function () { links[current].focus(); });
+  }
+
   /* ---- Contact form ------------------------------------------------------ */
   var CONTACT_EMAIL = "info@pothikrit.org";
   var form = document.querySelector("form[data-contact-form]");
