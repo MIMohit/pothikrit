@@ -18,7 +18,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 function resolveStatic(urlPath) {
   const clean = decodeURIComponent(urlPath).replace(/\/+$/, "") || "/";
   const base = path.join(root, clean);
-  if (!base.startsWith(root)) return null;
+  if (base !== root && !base.startsWith(root + path.sep)) return null;
   const candidates = clean === "/" ? [path.join(root, "index.html")] : [base, base + ".html", path.join(base, "index.html")];
   return candidates.find(function (f) { return fs.existsSync(f) && fs.statSync(f).isFile(); }) || null;
 }

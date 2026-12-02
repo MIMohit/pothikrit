@@ -21,11 +21,13 @@ function send(res, status, body, headers) {
 async function readJson(req, limitBytes) {
   const type = String(req.headers["content-type"] || "");
   if (!type.startsWith("application/json")) throw new HttpError(415, "Expected application/json.");
-  if (req.body !== undefined && req.body !== null) {
-    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
-    const text = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body);
+  let pre;
+  try { pre = req.body; } catch (e) { throw new HttpError(400, "Invalid JSON."); } // Vercel's getter throws on bad JSON
+  if (pre !== undefined && pre !== null) {
+    if (typeof pre === "object" && !Buffer.isBuffer(pre)) return object(pre);
+    const text = Buffer.isBuffer(pre) ? pre.toString("utf8") : String(pre);
     if (Buffer.byteLength(text) > limitBytes) throw new HttpError(413, "Request is too large.");
-    return parse(text);
+    return object(parse(text));
   }
   const chunks = [];
   let size = 0;
@@ -34,7 +36,12 @@ async function readJson(req, limitBytes) {
     if (size > limitBytes) throw new HttpError(413, "Request is too large.");
     chunks.push(chunk);
   }
-  return parse(Buffer.concat(chunks).toString("utf8"));
+  return object(parse(Buffer.concat(chunks).toString("utf8")));
+}
+
+function object(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) throw new HttpError(400, "Expected a JSON object.");
+  return v;
 }
 
 function parse(text) {

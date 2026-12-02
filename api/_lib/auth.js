@@ -90,7 +90,8 @@ function cookies(req) {
   const out = {};
   String(req.headers.cookie || "").split(";").forEach(function (part) {
     const i = part.indexOf("=");
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) return;
+    try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } catch (e) { /* ignore malformed cookies */ }
   });
   return out;
 }

@@ -181,7 +181,7 @@ function renderAwarenessList(doc) {
     if (cover) out.push("          " + img({ class: "programme__img", src: assetUrl(cover.thumb || cover.src), alt: "", width: 800, height: 600, loading: "lazy", decoding: "async" }));
     out.push('          <span class="programme__body">');
     out.push('            <span class="programme__meta">' + esc(eyebrow(e)) + (p.location ? " · " + esc(p.location) : "") + "</span>");
-    out.push('            <span class="programme__title">' + inline(p.title) + "</span>");
+    out.push('            <span class="programme__title">' + inline(p.title.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")) + "</span>"); // no links inside the card link
     out.push('            <span class="programme__summary">' + esc(p.summary) + "</span>");
     out.push('            <span class="programme__more">Read the story →</span>');
     out.push("          </span>");
@@ -321,7 +321,7 @@ function renderPostPage(entry, shell) {
   if (headEnd < 0 || mainStart < 0 || mainEnd < 0) throw new Error("awareness.html does not have the expected layout.");
   let head = shell.slice(0, headEnd);
   const setMeta = function (re, value) { head = head.replace(re, function (m, a, b) { return a + esc(value) + b; }); };
-  head = head.replace(/<title>[^<]*<\/title>/, "<title>" + esc(title) + "</title>");
+  head = head.replace(/<title>[^<]*<\/title>/, function () { return "<title>" + esc(title) + "</title>"; });
   setMeta(/(<meta name="description" content=")[^"]*(">)/, desc);
   setMeta(/(<link rel="canonical" href=")[^"]*(">)/, url);
   setMeta(/(<meta property="og:type" content=")[^"]*(">)/, "article");
@@ -379,8 +379,9 @@ function renderCollection(collection, doc, previousDoc, read, today) {
       live[e.post.slug] = true;
       files["awareness/" + e.post.slug + ".html"] = renderPostPage(e, files["awareness.html"]);
     });
+    // Only pages that exist (previously published posts) can be deleted.
     ((previousDoc && previousDoc.posts) || []).forEach(function (p) {
-      if (!live[p.slug]) files["awareness/" + p.slug + ".html"] = null;
+      if (p.published !== false && !live[p.slug]) files["awareness/" + p.slug + ".html"] = null;
     });
     files["sitemap.xml"] = renderSitemap(read("sitemap.xml"), doc, today);
   }

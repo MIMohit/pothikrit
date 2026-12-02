@@ -38,6 +38,13 @@ function call(handler, { method = "GET", url = "/", body, headers = {} } = {}) {
   });
 }
 
+test("titles with $ patterns and bad cookies or bodies do not break anything", async () => {
+  const doc = validate("awareness", { posts: [{ slug: "a", title: "Pay $' now [x](https://a.org)", summary: "S" }] });
+  const files = render.renderCollection("awareness", doc, doc, read, "2026-12-02");
+  assert.match(files["awareness/a.html"], /<title>Pay \$&#39; now x — Pothikrit/);
+  assert.match(files["awareness.html"], /<span class="programme__title">Pay \$&#39; now x<\/span>/);
+});
+
 const PASSWORD = "correct horse battery staple";
 const HASH = auth.hashPassword(PASSWORD, { N: 1024 });
 const ADMIN_ENV = { ADMIN_USERS: JSON.stringify({ rani: HASH }), SESSION_SECRET: "x".repeat(40) };
@@ -164,6 +171,8 @@ test("API: login, edit team, conflicts, auth and CSRF checks (local files)", asy
     const bad = await call(h.login, { method: "POST", body: { username: "rani", password: "nope" }, headers: { "x-admin-request": "1" } });
     assert.equal(bad.status, 401);
     const cookie = await signIn(h);
+    assert.equal((await call(h.session, { headers: { cookie: "bad=%E0%A4%A; " + cookie } })).body.user, "rani");
+    assert.equal((await call(h.login, { method: "POST", body: null, headers: { "x-admin-request": "1" } })).status, 400);
     const sess = await call(h.session, { headers: { cookie } });
     assert.deepEqual(sess.body, { configured: true, storage: "local", user: "rani" });
 
@@ -257,7 +266,12 @@ function fakeGitHub(files) {
     if (opts.method === "POST" && p === "/git/blobs") { const s = id(); blobs[s] = Buffer.from(body.content, "base64"); return json(201, { sha: s }); }
     if (opts.method === "POST" && p === "/git/trees") {
       const t = Object.assign({}, trees[body.base_tree]);
-      for (const e of body.tree) { if (e.sha === null) delete t[e.path]; else t[e.path] = e.content !== undefined ? e.content : blobs[e.sha]; }
+      for (const e of body.tree) {
+        if (e.sha === null) {
+          if (!(e.path in t)) return json(422, { message: "GitRPC::BadObjectState" }); // like GitHub
+          delete t[e.path];
+        } else t[e.path] = e.content !== undefined ? e.content : blobs[e.sha];
+      }
       const s = id(); trees[s] = t; return json(201, { sha: s });
     }
     if (opts.method === "POST" && p === "/git/commits") { const s = id(); commits[s] = { tree: body.tree, parents: body.parents, message: body.message }; return json(201, { sha: s }); }
@@ -301,5 +315,19 @@ test("GitHub store: a save is one commit with the content, pages and uploads", a
     const raced = await call(h.content, { method: "PUT", url: "/api/content?c=research", body: { doc: { items: [] }, version: got2.body.version }, headers: { cookie, "x-admin-request": "1" } });
     assert.equal(raced.status, 409);
     assert.match(String(gh.tree()["research.html"]), /Cyber safety brief/);
+
+    // Drafts have no page: adding one, saving again, then deleting it must not try to delete a missing file.
+    global.fetch = gh.fetchImpl;
+    let aw = await call(h.content, { url: "/api/content?c=awareness", headers: { cookie } });
+    const draft = { slug: "draft-visit", title: "Draft", summary: "Not yet.", published: false };
+    const withDraft = { posts: aw.body.doc.posts.concat([draft]) };
+    for (let i = 0; i < 2; i++) {
+      const r = await call(h.content, { method: "PUT", url: "/api/content?c=awareness", body: { doc: withDraft, version: aw.body.version }, headers: { cookie, "x-admin-request": "1" } });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      aw = { body: { version: r.body.version } };
+    }
+    assert.ok(!("awareness/draft-visit.html" in gh.tree()));
+    const del = await call(h.content, { method: "PUT", url: "/api/content?c=awareness", body: { doc: { posts: withDraft.posts.slice(0, -1) }, version: aw.body.version }, headers: { cookie, "x-admin-request": "1" } });
+    assert.equal(del.status, 200, JSON.stringify(del.body));
   } finally { global.fetch = realFetch; restore(); }
 });
