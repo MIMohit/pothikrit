@@ -1,14 +1,3 @@
 {
-  "items": [
-    {
-      "id": "goru-and-chagol",
-      "title": "Goru and chagol",
-      "type": "Research paper",
-      "date": "2026-12-17",
-      "authors": "Gorur Ghash",
-      "summary": "Pore nen",
-      "url": "assets/uploads/research/202612/ai-transport-safety-book-chapter-9bee2daa.pdf",
-      "published": true
-    }
-  ]
+  "items": []
 }
